@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href ="output.css">
+</head>
+
+<body>
+    <%- include("partials/header")%>
+        <h1 class="text-black bg-orange-400 p-2 " >Welcome to Home page</h1>
+        <a href="/host/add" class="bg-pink-50 text-amber-900 mt-15" >Click here to  Add Home</a>
+        <ul>
+            <% arr.forEach(home=>{%>
+                <li>
+                    <%=home.name%>
+                </li>
+            <% }) %>
+
+        </ul>
+</body>
+</html>

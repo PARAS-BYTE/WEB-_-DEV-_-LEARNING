@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="output.css"> -->
+</head>
+<body>
+    
+    <%- include("partials/header") %>
+    <% data.forEach(some=>{ %>
+        <h1> <%= some.name %> </h1>
+        <h1> <%= some.address %> </h1>
+        <h1> <%= some.rate %> </h1>
+        <h1> <%= some.img %> </h1>
+        <br>
+        <a  href="/details/<%= some.id %> " >Details</a>
+        <br>
+    <% }) %>
+        <!-- wht the fuck -->
+</body>
+</html>

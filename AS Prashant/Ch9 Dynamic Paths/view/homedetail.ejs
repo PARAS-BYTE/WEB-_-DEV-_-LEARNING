@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%-include("partials/header")%>
+    <h1>This is the our Home Details page for a particular id of home</h1>
+
+    <h4>Particular Item Details</h4>
+    <p>
+        Name : <%= data.name %>
+    </p>
+    <p>
+        Address : <%= data.address %>
+    </p>
+    <p>
+        Rate : <%= data.rate %>
+    </p>
+    <p>
+        Image : <%= data.image %>
+    </p>
+  <%-include("partials/favourite")%>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <h1>Upload Your File here</h1>
+      <input type="file" id="fileinput" />
+      <input type="text" id="name">
+      <input type="text" id="description">
+      <button id="upload-btn">Upload</button>
+      <p id="upload-status"></p>
+
+    </div>
+    <div>
+        <input type="text" id="delr">
+        <button id="delt">Delete</button>
+    </div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+
+document.querySelector("#fileinput").addEventListener("change", (e) => {
+  console.log("File chosen:", e.target.files[0]);
+  e.preventDefault(); // just in case
+});
+
+    document
+      .querySelector("#upload-btn")
+      .addEventListener("click", async (ev) => {
+        ev.preventDefault()
+        const fileinput = document.querySelector("#fileinput");
+        const file=fileinput.files[0]
+        if (!fileinput.files[0])
+          return alert("What the Fuck Where is your File My Child");
+
+        const signature = await axios.post(
+          "http://localhost:3001/get-signature"
+        );
+        const sigdata = signature.data;
+        const formdata = new FormData();
+        formdata.append("file", file);
+        formdata.append("api_key", sigdata.api_key);
+        formdata.append("timestamp", sigdata.timestamp);
+        formdata.append("signature", sigdata.signature);
+        formdata.append("folder","blinkin_uploads");
+        //    const response = await axios.post(
+        // `https://api.cloudinary.com/v1_1/${sigData.cloudName}/auto/upload`
+        formdata.append("folder", "blinkin_uploads");
+        try {
+          const response = await axios.post(
+            `https://api.cloudinary.com/v1_1/${sigdata.cloudName}/auto/upload`,
+            formdata,
+            {
+              onUploadProgress: (progress) => {
+                const percent = Math.round(
+                  (progress.loaded / progress.total) * 100
+                );
+                document.querySelector("#upload-status").innerHTML=`Percent ${percent}%`
+              },
+            }
+
+          );
+          console.log("Upload Completed !",response.data.secure_url)
+          document.querySelector("#upload-status").innerHTML="Upload Completed !"
+            const name=document.querySelector("#name").value;
+            const description=document.querySelector("#description").value;
+        const url=response.data.secure_url
+            let {data}=await axios.post("http://localhost:3001/update-gallery",{
+                url,description,name
+    })
+            console.log(data)
+
+        } catch (er) {
+            document.querySelector("#upload-status").innerHTML="Upload Failed !"
+        }
+      });
+      document.querySelector("#delt").addEventListener("click",async()=>{
+            const url=document.querySelector("#delr").value
+            let {data}=await axios.post("http://localhost:3001/delete",{
+                url
+            })
+            console.log(data)
+      })
+  </script>
+</html>
